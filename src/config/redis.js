@@ -1,13 +1,17 @@
 
 const Redis = require("ioredis");
 
-const redis = new Redis(
-  process.env.REDIS_URL || "redis://127.0.0.1:6379",
-  {
-    lazyConnect: true,
-    maxRetriesPerRequest: 3
-  }
-);
+const redisUrl = process.env.REDIS_URL;
+
+if (!redisUrl) {
+  throw new Error("REDIS_URL environment variable is missing");
+}
+
+const redis = new Redis(redisUrl, {
+  lazyConnect: true,
+  maxRetriesPerRequest: 3,
+  enableReadyCheck: true
+});
 
 redis.on("error", (error) => {
   console.error("Redis error:", error.message);
