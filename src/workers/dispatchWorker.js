@@ -3,7 +3,7 @@ const { Worker, Queue } = require("bullmq");
 const { redis } = require("../config/redis");
 
 const Order = require("../models/Order");
-const User = require("../models/user");
+const User = require("../models/User");
 const Offer = require("../models/Offer");
 
 const connection = {

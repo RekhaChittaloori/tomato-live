@@ -1,7 +1,7 @@
 
 const crypto = require("crypto");
 const Order = require("../models/Order");
-const User = require("../models/user");
+const User = require("../models/User");
 
 const createOrder = async (customerId, idempotencyKey, input) => {
 const normalizedInput = {
