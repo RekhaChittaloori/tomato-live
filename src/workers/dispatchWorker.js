@@ -6,13 +6,9 @@ const Order = require("../models/Order");
 const User = require("../models/User");
 const Offer = require("../models/Offer");
 
-const connection = {
-  host: "127.0.0.1",
-  port: 6379,
-  maxRetriesPerRequest: null
-};
-
-const dispatchQueue = new Queue("rider-dispatch", { connection });
+const dispatchQueue = new Queue("rider-dispatch", {
+  connection: redis
+});
 
 const worker = new Worker(
   "rider-dispatch",
@@ -135,7 +131,7 @@ const worker = new Worker(
 
     console.log(`No available rider found for order ${orderId}`);
   },
-  { connection }
+ { connection: redis }
 );
 
 worker.on("completed", (job) => {
