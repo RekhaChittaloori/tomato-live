@@ -8,8 +8,7 @@ if (!redisUrl) {
 }
 
 const redis = new Redis(redisUrl, {
-  lazyConnect: true,
-  maxRetriesPerRequest: 3,
+  maxRetriesPerRequest: null,
   enableReadyCheck: true
 });
 
@@ -18,7 +17,6 @@ redis.on("error", (error) => {
 });
 
 const connectRedis = async () => {
-  await redis.connect();
   await redis.ping();
   console.log("Redis connected successfully");
 };
